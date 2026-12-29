@@ -1,16 +1,21 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
-//
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+// Curling Clash entry point (Node 22, standard library only).
+// The game itself is one offline page at game/index.html: a top-down curling sheet
+// with aim, weight, sweeping, collisions, ends, hammer and scorekeeping.
+// This program hands the entry in: it copies game/ and screenshots/ to /output
+// and writes /output/dossier.json with the vendored make.fun library.
+// Local check: mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+const ENTRY_NAME = 'Curling Clash';
+const ENTRY_SCREENSHOTS = ['01-aim.png', '02-sweeping.png', '03-scoring.png'];
+const ENTRY_ENDS = 8;
+const ENTRY_STONES_PER_END = 16;
+function validEntryShape(): boolean {
+  return ENTRY_ENDS > 0 && ENTRY_STONES_PER_END % 2 === 0 && ENTRY_SCREENSHOTS.length >= 3;
+}
+function entryBanner(): string {
+  const shape = validEntryShape() ? `${ENTRY_ENDS} ends, ${ENTRY_STONES_PER_END} stones per end` : 'check entry shape';
+  return `${ENTRY_NAME}: ${ENTRY_SCREENSHOTS.length} screenshots, ${shape}, offline single-page game`;
+}
+console.log(entryBanner());
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
